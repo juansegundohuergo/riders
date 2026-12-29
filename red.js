@@ -6,12 +6,12 @@ const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302'
 const ahora=()=>performance.now();
 class Sesion{
   /* o: {modo,W,semilla,jug:[{u,id,bot,nv}],yo,host,al(evento,estado)} */
-  constructor(o){this.o=o;this.n=o.jug.length;this.yo=o.yo;this.host=!!o.host;this.mira=o.yo<0&&!o.host;this.s=M.nuevo({modo:o.modo,W:o.W,semilla:o.semilla,jug:o.jug.map(j=>({id:j.id})),rondas:o.rondas,vidas:o.vidas,tiempo:o.tiempo});
+  constructor(o){this.o=o;this.n=o.jug.length;this.yo=o.yo;this.host=!!o.host;this.mira=o.yo<0&&!o.host;this.s=M.nuevo({modo:o.modo,W:o.W,semilla:o.semilla,jug:o.jug.map(j=>({id:j.id})),rondas:o.rondas,vidas:o.vidas,tiempo:o.tiempo,munieco:o.munieco,plano:o.plano});
     this.inp=o.jug.map(()=>new Array(DEM).fill(0));this.cur=0;this.snaps=new Map([[0,M.copia(this.s)]]);this.usa=new Map();this.dicho=new Map();this.desde=-1;this.tomado=o.jug.map(()=>0);this.mem=o.jug.map(()=>({}));this.enl=new Map();this.frenada=0;this.atras=0;this.arranco=false;this.huellas=new Map();this.reparos=0;this.fin=null}
   conf(i){return this.inp[i].length-1}
   minConf(){let m=1e9;for(let i=0;i<this.n;i++)m=Math.min(m,this.conf(i));return m}
   agrega(i,b){const f=this.inp[i].length;this.inp[i].push(b);if(f<this.cur){const u=this.usa.get(f);if(u&&u[i]!==b&&(this.desde<0||f<this.desde))this.desde=f}}
-  adivina(i){const a=this.inp[i];return(a.length?a[a.length-1]:0)&15}
+  adivina(i){const a=this.inp[i];return(a.length?a[a.length-1]:0)&271}
   entrada(f){const I=new Array(this.n);for(let i=0;i<this.n;i++)I[i]=f<this.inp[i].length?this.inp[i][f]:this.adivina(i);return I}
   avanza(f,nuevo){this.snaps.set(f,M.copia(this.s));const I=this.entrada(f),ev=[];this.usa.set(f,I);M.paso(this.s,I,ev);this.cuenta(f,ev,nuevo)}
   cuenta(f,ev,nuevo){if(this.callado)return;const d=this.dicho.get(f)||[];for(const e of ev){const k=e[0]+e[1];let ya=false;if(!nuevo)for(let q=f-6;q<=f+6&&!ya;q++){const l=this.dicho.get(q);if(l&&l.includes(k))ya=true}if(!ya){d.push(k);this.o.al&&this.o.al(e,this.s)}}if(d.length)this.dicho.set(f,d)}
@@ -37,7 +37,7 @@ class Sesion{
     while(k<m.length){const i=m[k++],d=m[k++],l=m[k++];let f=d;const vale=i!==this.yo&&(this.host?(e.i===i&&!this.tomado[i]):true);for(let q=0;q<l;q+=2){const b=m[k++];let r=m[k++];while(r-->0){if(vale&&f===this.inp[i].length&&this.inp[i].length<60000)this.agrega(i,b);f++}}}
     if(!this.host){if(m[1]>=0)this.arranco=true;if(hf>0&&this.huellas.has(hf)&&hf!==this.uh&&this.huellas.get(hf)===hv){this.uh=hf;this.iguales=(this.iguales||0)+1}if(hf>0&&this.huellas.has(hf)&&this.huellas.get(hf)!==hv){this.huellas.clear();this.repara()}}}
   repara(){ // si algo no coincide, se recalcula desde el principio con los botones confirmados
-    this.reparos++;const o=this.o,mc=Math.min(this.minConf()+1,this.cur);let s=M.nuevo({modo:o.modo,W:o.W,semilla:o.semilla,jug:o.jug.map(j=>({id:j.id})),rondas:o.rondas,vidas:o.vidas,tiempo:o.tiempo});for(let f=0;f<mc;f++)M.paso(s,this.entrada(f));this.s=s;this.callado=true;for(let f=mc;f<this.cur;f++)this.avanza(f,false);this.callado=false}
+    this.reparos++;const o=this.o,mc=Math.min(this.minConf()+1,this.cur);let s=M.nuevo({modo:o.modo,W:o.W,semilla:o.semilla,jug:o.jug.map(j=>({id:j.id})),rondas:o.rondas,vidas:o.vidas,tiempo:o.tiempo,munieco:o.munieco,plano:o.plano});for(let f=0;f<mc;f++)M.paso(s,this.entrada(f));this.s=s;this.callado=true;for(let f=mc;f<this.cur;f++)this.avanza(f,false);this.callado=false}
   /* cuántos cuadros correr ahora (acum = cuadros de reloj que pasaron) */
   ritmo(){if(this.host)return 1;let h=null;for(const e of this.enl.values())h=e;if(!h||h.rc===undefined)return 1;const est=h.rc+((h.rtt||60)/2+(ahora()-h.rt))/MS,d=this.cur-est;this.dif=this.dif===undefined?d:this.dif*.9+d*.1;return this.dif>1.2?.92:this.dif<-10?1.6:this.dif<-1.2?1.08:1}
 }

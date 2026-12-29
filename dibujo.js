@@ -170,16 +170,20 @@ function presenta(s,o,t){const u=Math.min(1,t/10),v=t>74?(t-74)/12:0;g.save();g.
     const n=(o.nom[i]||r.n).toUpperCase(),z=cabe(n,PORT?64:80,W*(PORT?.5:.42));const X=PORT?(i?W*.27:W*.74):cx,YY=PORT?(i?hh*.86:hh*.13):H*.88;txt(n,X,YY,z,PAP);if((o.nom[i]||r.n)!==r.n)txt('con '+r.n,X,YY+z*.62,20,AMB);g.restore()});if(t>14){const e=Math.min(1,(t-14)/7);txt('VS',W/2,PORT?hh/2+4:H/2,110*(2-e),AMB)}g.restore()}
 const reinicia=()=>{FXS=[];PAR=[];cam=null;sac=0;flash=0;cinta=null;CAR=null;MU=[];EST=[];RUT=null;CB={n:0,t:0};SAC.length=0;imp=0;rel=0};
 /* — sonido — */
-const Son={ac:null,buf:null,mus:null,intr:null,on:true,ult:{},init(){try{this.on=localStorage.getItem('rp-mudo')!=='1'}catch(e){}},
- despierta(){if(this.ac){if(this.ac.state!=='running')this.ac.resume().catch(()=>{});return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{this.ac=new C();this.sal=this.ac.createGain();this.sal.gain.value=.55;this.sal.connect(this.ac.destination);Promise.resolve(Uint8Array.from(atob(GOLPES),c=>c.charCodeAt(0)).buffer).then(b=>new Promise((s,n)=>{const p=this.ac.decodeAudioData(b,s,n);p&&p.catch&&p.catch(n)})).then(b=>this.buf=b).catch(()=>{});this.ac.resume().catch(()=>{});
-   this.mus=new Audio('arcade-rush.mp3');this.mus.loop=true;this.mus.volume=.4}catch(e){}},
+const Son={ac:null,buf:null,au:{},pista:null,on:true,ult:{},init(){try{this.on=localStorage.getItem('rp-mudo')!=='1'}catch(e){}
+  try{for(const[k,f]of[['intro','intro.mp3?v=7'],['menu','menu-motif.mp3'],['pelea','victory-lap.mp3']]){const a=new Audio();a.preload=k==='pelea'?'metadata':'auto';a.src=f;a.loop=k!=='intro';this.au[k]=a}}catch(e){}
+  for(const n of['click','keydown'])addEventListener(n,()=>this.libera())},
+ despierta(){if(this.ac){if(this.ac.state!=='running')this.ac.resume().catch(()=>{});return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{this.ac=new C();this.sal=this.ac.createGain();this.sal.gain.value=.55;this.sal.connect(this.ac.destination);Promise.resolve(Uint8Array.from(atob(GOLPES),c=>c.charCodeAt(0)).buffer).then(b=>new Promise((s,n)=>{const p=this.ac.decodeAudioData(b,s,n);p&&p.catch&&p.catch(n)})).then(b=>this.buf=b).catch(()=>{});this.ac.resume().catch(()=>{})}catch(e){}},
  fx(k){if(!this.on||!this.buf||!this.ac)return;const q=SONIDOS[k];if(!q)return;const t=this.ac.currentTime;if(t-(this.ult[k]||0)<.045)return;this.ult[k]=t;try{const s=this.ac.createBufferSource();s.buffer=this.buf;s.connect(this.sal);s.start(0,q[0],q[1])}catch(e){}},
- musica(si,desde){if(!this.mus)return;if(si&&this.on){if(desde!==undefined)try{this.mus.currentTime=desde}catch(e){}this.mus.play().catch(()=>{})}else this.mus.pause()},
- tema(si){if(!this.intr&&si){this.intr=new Audio('intro.mp3?v=6');this.intr.volume=.7}if(!this.intr)return;if(si&&this.on){try{this.intr.currentTime=0}catch(e){}this.intr.play().catch(()=>{})}else this.intr.pause()},
- mudo(m){this.on=!m;try{localStorage.setItem('rp-mudo',m?'1':'0')}catch(e){}if(m)this.musica(false)}};
+ // el iPhone solo deja sonar lo que arrancó con un toque: en el primero se habilitan las tres pistas, calladas
+ libera(){if(!this.on)return;for(const k in this.au){const a=this.au[k];if(a.libre)continue;const suya=()=>k===this.pista&&this.on&&!document.hidden;if(suya()){a.muted=false;a.play().then(()=>a.libre=1).catch(()=>{});continue}
+  if(a.muted)continue;a.muted=true;a.play().then(()=>{a.libre=1;if(!suya()){a.pause();try{a.currentTime=0}catch(e){}}a.muted=false}).catch(()=>{a.muted=false})}},
+ pone(k,desde){this.pista=k;for(const n in this.au){const a=this.au[n];if(n===k&&this.on&&!document.hidden){a.muted=false;if(desde!==undefined){const va=()=>{try{a.currentTime=desde}catch(e){}};va();if(!a.readyState)a.addEventListener('loadedmetadata',()=>{if(this.pista===n&&Math.abs(a.currentTime-desde)>1)va()},{once:true})}a.play().catch(()=>{})}else if(!a.muted)a.pause()}},
+ calla(){for(const n in this.au)this.au[n].pause()},
+ mudo(m){this.on=!m;try{localStorage.setItem('rp-mudo',m?'1':'0')}catch(e){}if(m)this.calla();else{this.libera();this.pone(this.pista)}}};
 Son.init();
 /* — intro: todo cae sobre el pulso de la música — */
-const BT=.466,T0=3.316,QN=['agus','nacho','benja','alfre','mateo','juanse'],
+const BT=.4229,T0=3.3932,QN=['agus','nacho','benja','alfre','mateo','juanse'],
  PRE={agus:['Sube el volumen',['az',2],['sil',0]],nacho:['Se baña y va',['cab',2],['pan',1]],benja:['Corte y toma dos',['gol',3],['cam',0]],alfre:['Hyrox o nada',['ket',2],['hyr',1]],mateo:['Llega con lag',['bas',1],['moc',1]],juanse:['Acelera las mesas',['car',1],['moo',1]]},
  CH=[['nacho','CHAPA ES MEJOR','QUE VENECIA'],['alfre','AGARRÁ LA BICI.','APUNTÁ AL NORTE.'],['juanse','ALINEANDO MESAS'],['agus','BRASIL 2027'],['benja','LA VIDA ES','UNA REUNIÓN']],
  CLA=[['chapa','nacho','cab',2,'agus'],['cala','alfre','ket',2,'juanse'],['miami','mateo','moc',1,'benja'],['micro','juanse','car',1,'nacho'],['grupo','benja','gol',3,'mateo'],['origen','agus','ar1',1,'alfre']];
@@ -189,7 +193,7 @@ function globo(x,y,w,q,c,al){const li=q.slice(1),h=30+li.length*24;g.globalAlpha
 function logo(x,y,w,r){const i=IM.logo;if(!i)return;const h=w*i.height/i.width;g.imageSmoothingEnabled=true;g.save();g.translate(x,y);g.rotate(r||0);g.drawImage(i,-w/2,-h/2,w,h);g.restore();g.imageSmoothingEnabled=false}
 const anchoLogo=()=>Math.min(W*.96,(PORT?H*.5:H*.56)*1.48,760);
 function tapa(){T+=1/60;g.setTransform(DPR,0,0,DPR,0,0);rayos(W/2,H*.42,14,T*.12,'#1c1a24','#262235');const u=1+Math.sin(T*2)*.012;logo(W/2,H*(PORT?.4:.42),anchoLogo()*u);if((T*1.6|0)%2===0||CALM())txt('TOCÁ PARA EMPEZAR',W/2,H*(PORT?.76:.88),PORT?34:32,PAP)}
-function intro(t){T+=1/60;g.setTransform(DPR,0,0,DPR,0,0);g.globalAlpha=1;g.fillStyle=INK;g.fillRect(0,0,W,H);g.imageSmoothingEnabled=false;const k=(t-T0)/BT,R=n=>CALM()?0:(Math.random()-.5)*n,mw=Math.min(W,560),mx=(W-mw)/2;let fl=0;
+function intro(t){T+=1/60;g.setTransform(DPR,0,0,DPR,0,0);g.globalAlpha=1;g.fillStyle=INK;g.fillRect(0,0,W,H);g.imageSmoothingEnabled=false;const kb=(t-T0)/BT,k=kb<21?kb:kb<24?21+(kb-21)*2/3:kb<28?23+(kb-24)/2:kb-3,R=n=>CALM()?0:(Math.random()-.5)*n,mw=Math.min(W,560),mx=(W-mw)/2;let fl=0;
   if(k<0){ // el chat
     g.fillStyle='#101820';g.fillRect(0,0,W,H);g.fillStyle='rgba(143,208,196,.05)';for(let i=0;i<40;i++)txt('✓✓',(i*97)%W,(i*61+t*8)%H,20,'rgba(143,208,196,.08)','center',0);
     const gr=sale((t-2)/.35);CH.forEach((q,i)=>{const a=.2+i*.32,u=(t-a)/.16;if(u<0)return;const der=i%2,w=mw*.66,y=H*.72-(Math.max(0,t-a)*H*.32)-(gr*60),x=der?mx+mw-w-14:mx+14;g.save();const s=.7+.3*golpe(u);g.translate(x+w/2,y+30);g.scale(s,s);globo(-w/2,-30,w,q,der?'#1f6e58':'#2a2f3a',(1-gr*.75)*Math.min(1,u*2));g.restore();0});

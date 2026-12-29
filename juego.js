@@ -106,7 +106,7 @@ function pintaSala(){if(!sala||!sala.gente)return;const L=lista(),lid=lider(),so
 const yoG=()=>sala&&sala.gente&&sala.gente[UID],rivalCompu=f=>IDS[(IDS.indexOf(f)+1)%6];
 $('smodo').onclick=e=>{const m=e.target.dataset.m;if(m&&soyLider())meta({modo:m})};$('stipo').onclick=e=>{const l=e.target.dataset.l;if(l&&soyLider())meta({plano:+l})};$('scompu').onclick=e=>{const c=e.target.dataset.c;if(c&&soyLider())meta({compu:+c})};$('sesc').onclick=e=>{const d=e.target.dataset.d;if(d&&soyLider())meta({esc:gira(sala.esc,+d)})};
 $('smira').onclick=()=>{const g=yoG();if(g)miJunta(g.m?{m:null,o:Math.round(bd.hora())}:{m:1})};
-$('invitar').onclick=async()=>{const u=location.origin+location.pathname+'?s='+cod,t='Se pica en Riders: A las piñas. Entrá a la sala '+cod;if(navigator.share)try{await navigator.share({text:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'_blank','noopener')};
+$('invitar').onclick=async()=>{const u=location.origin+location.pathname+'?s='+cod,t='Se pica en Super Smash Riders. Entrá a la sala '+cod;if(navigator.share)try{await navigator.share({text:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}open('https://wa.me/?text='+encodeURIComponent(t+'\n'+u),'_blank','noopener')};
 $('arranca').onclick=()=>{S.despierta();const p=sala&&sala.partida;if(p&&p.viva&&!vistas.has(p.id)){vistas.delete(p.id);partida(1);return}arranca()};
 function arranca(){if(!soyLider())return;const act=lista().filter(g=>!g.m),bot=k=>({u:'bot-'+k,p:k,id:k,bot:1,nv:1}),pj=g=>({u:g.u,p:g.p,id:g.f}),m=sala.modo;let jug=[],ex={};
   if(m==='duelo'){jug=act.slice(0,2).map(pj);if(jug.length===1&&sala.compu)jug.push(bot(rivalCompu(jug[0].id)))}

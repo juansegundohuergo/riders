@@ -170,17 +170,17 @@ function presenta(s,o,t){const u=Math.min(1,t/10),v=t>74?(t-74)/12:0;g.save();g.
     const n=(o.nom[i]||r.n).toUpperCase(),z=cabe(n,PORT?64:80,W*(PORT?.5:.42));const X=PORT?(i?W*.27:W*.74):cx,YY=PORT?(i?hh*.86:hh*.13):H*.88;txt(n,X,YY,z,PAP);if((o.nom[i]||r.n)!==r.n)txt('con '+r.n,X,YY+z*.62,20,AMB);g.restore()});if(t>14){const e=Math.min(1,(t-14)/7);txt('VS',W/2,PORT?hh/2+4:H/2,110*(2-e),AMB)}g.restore()}
 const reinicia=()=>{FXS=[];PAR=[];cam=null;sac=0;flash=0;cinta=null;CAR=null;MU=[];EST=[];RUT=null;CB={n:0,t:0};SAC.length=0;imp=0;rel=0};
 /* — sonido — */
-const Son={ac:null,buf:null,au:{},pista:null,on:true,ult:{},init(){try{this.on=localStorage.getItem('rp-mudo')!=='1'}catch(e){}
-  try{for(const[k,f]of[['intro','intro.mp3?v=7'],['menu','menu-motif.mp3'],['pelea','victory-lap.mp3']]){const a=new Audio();a.preload=k==='pelea'?'metadata':'auto';a.src=f;a.loop=k!=='intro';this.au[k]=a}}catch(e){}
-  for(const n of['click','keydown'])addEventListener(n,()=>this.libera())},
+const PISTAS={intro:'intro.mp3?v=8',menu:'menu-motif.mp3?v=8',pelea:'victory-lap.mp3?v=8'};
+const Son={ac:null,buf:null,a:null,pista:null,puesta:null,on:true,ult:{},init(){try{this.on=localStorage.getItem('rp-mudo')!=='1'}catch(e){}
+  try{this.a=new Audio();this.a.preload='auto';this.a.src=PISTAS.intro;this.puesta='intro'}catch(e){}
+  for(const n of['click','keydown'])addEventListener(n,()=>this.sigue())},
  despierta(){if(this.ac){if(this.ac.state!=='running')this.ac.resume().catch(()=>{});return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{this.ac=new C();this.sal=this.ac.createGain();this.sal.gain.value=.55;this.sal.connect(this.ac.destination);Promise.resolve(Uint8Array.from(atob(GOLPES),c=>c.charCodeAt(0)).buffer).then(b=>new Promise((s,n)=>{const p=this.ac.decodeAudioData(b,s,n);p&&p.catch&&p.catch(n)})).then(b=>this.buf=b).catch(()=>{});this.ac.resume().catch(()=>{})}catch(e){}},
  fx(k){if(!this.on||!this.buf||!this.ac)return;const q=SONIDOS[k];if(!q)return;const t=this.ac.currentTime;if(t-(this.ult[k]||0)<.045)return;this.ult[k]=t;try{const s=this.ac.createBufferSource();s.buffer=this.buf;s.connect(this.sal);s.start(0,q[0],q[1])}catch(e){}},
- // el iPhone solo deja sonar lo que arrancó con un toque: en el primero se habilitan las tres pistas, calladas
- libera(){if(!this.on)return;for(const k in this.au){const a=this.au[k];if(a.libre)continue;const suya=()=>k===this.pista&&this.on&&!document.hidden;if(suya()){a.muted=false;a.play().then(()=>a.libre=1).catch(()=>{});continue}
-  if(a.muted)continue;a.muted=true;a.play().then(()=>{a.libre=1;if(!suya()){a.pause();try{a.currentTime=0}catch(e){}}a.muted=false}).catch(()=>{a.muted=false})}},
- pone(k,desde){this.pista=k;for(const n in this.au){const a=this.au[n];if(n===k&&this.on&&!document.hidden){a.muted=false;if(desde!==undefined){const va=()=>{try{a.currentTime=desde}catch(e){}};va();if(!a.readyState)a.addEventListener('loadedmetadata',()=>{if(this.pista===n&&Math.abs(a.currentTime-desde)>1)va()},{once:true})}a.play().catch(()=>{})}else if(!a.muted)a.pause()}},
- calla(){for(const n in this.au)this.au[n].pause()},
- mudo(m){this.on=!m;try{localStorage.setItem('rp-mudo',m?'1':'0')}catch(e){}if(m)this.calla();else{this.libera();this.pone(this.pista)}}};
+ // un solo reproductor para toda la música: en el iPhone, arrancar otro puede cortar el que está sonando
+ sigue(){const a=this.a;if(a&&this.pista&&this.on&&!document.hidden&&a.paused)a.play().catch(()=>{})},
+ pone(k,cero){const a=this.a;this.pista=k;if(!a)return;if(!k){a.pause();return}if(this.puesta!==k){this.puesta=k;a.loop=k!=='intro';a.src=PISTAS[k]}else if(cero)try{a.currentTime=0}catch(e){}this.sigue()},
+ calla(){this.a&&this.a.pause()},
+ mudo(m){this.on=!m;try{localStorage.setItem('rp-mudo',m?'1':'0')}catch(e){}if(m)this.calla();else this.sigue()}};
 Son.init();
 /* — intro: todo cae sobre el pulso de la música — */
 const BT=.4229,T0=3.3932,QN=['agus','nacho','benja','alfre','mateo','juanse'],

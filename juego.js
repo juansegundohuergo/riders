@@ -1,5 +1,5 @@
 (function(){'use strict';
-const VER=11;
+const VER=12;
 const $=i=>document.getElementById(i),M=Motor,V=Vista,S=V.Son,IDS=['juanse','agus','nacho','benja','alfre','mateo'],N=k=>V.RID[k].n,ESC=['grupo','chapa','cala','miami','micro','brasil','origen'];
 const lee=(k,d)=>{try{return localStorage.getItem('rp-'+k)||d}catch(e){return d}},graba=(k,v)=>{try{localStorage.setItem('rp-'+k,v)}catch(e){}};
 const E=(t,a,...h)=>{const e=document.createElement(t);for(const k in a||{})if(k==='on')e.onclick=a[k];else if(k==='c')e.style.setProperty('--c',a[k]);else e.setAttribute(k,a[k]);for(const x of h)if(x!=null)e.append(x);return e};

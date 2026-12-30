@@ -57,7 +57,20 @@ input{width:100%;min-height:66px;background:var(--pap);color:var(--ink);border:3
 #mudo{position:fixed;top:calc(102px + var(--st));left:calc(8px + var(--sl));min-width:44px;height:40px;background:rgba(28,26,36,.75);border:2px solid rgba(255,243,214,.4);font-size:18px;padding:0 10px 3px}
 #inicio.g3{background:linear-gradient(rgba(28,26,36,0) 38%,rgba(28,26,36,.86) 54%,rgba(28,26,36,.94))}
 .fe{display:block;width:100%;height:auto;aspect-ratio:480/200;object-fit:cover;border:3px solid var(--ink);margin:0 0 6px}
-.tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tres{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.tres button{min-height:40px;padding:4px 6px 7px}
+#inicio .b.h{background:#7a4ac0;color:#fff}
+.est{position:absolute;right:2px;top:0;font-style:normal;font-size:24px;line-height:1;color:var(--amb);text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink)}
+.quo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.quo div{display:flex;gap:5px}.quo img{width:38px;height:38px;background:var(--c);border:2px solid var(--ink)}.quo img.no{filter:grayscale(1) brightness(.42)}
+.ruta li{padding:5px 11px 5px 5px;min-height:52px}.ruta img{width:92px;height:42px;object-fit:cover;background:none}.ruta li:not(.ok):not(.ya) img,.ruta li:not(.ok):not(.ya) div{opacity:.55}.ruta .ya{outline:3px solid var(--amb);outline-offset:-3px}.ruta .ya em{background:var(--amb);color:var(--ink)}.ruta .ok em{background:var(--ver);color:var(--ink)}
+#esce{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:flex-end;padding:0 calc(14px + var(--sr)) calc(26px + var(--sb)) calc(14px + var(--sl));cursor:pointer}
+#gx{position:absolute;right:calc(12px + var(--sr));top:calc(12px + var(--st));min-height:44px;font-size:20px;background:rgba(28,26,36,.7);padding:5px 15px 8px}
+#glo{position:relative;width:100%;max-width:620px;margin:0 auto;background:var(--ink2);border:3px solid var(--ink);padding:12px 14px 34px;min-height:142px;display:flex;gap:13px;align-items:flex-start;box-shadow:0 6px 0 rgba(0,0,0,.4)}
+#glo.der{flex-direction:row-reverse}#glo.mal{background:#7a1a3a}#glo.ch{background:#1f5c4c}#glo.ch>div{text-align:center}
+#glo>div{flex:1;min-width:0}#glo img{width:74px;height:74px;background:var(--c);border:3px solid var(--ink);flex:none}#gq{font-weight:400;font-size:24px;line-height:1}#glo p{text-wrap:pretty;margin:3px 0 0;font-size:27px;line-height:1.08}#gs{white-space:pre-wrap}#gs .o{opacity:0}
+.oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#gm{position:absolute;right:13px;bottom:7px;font-size:18px;color:var(--gris)}#glo.der #gm{right:auto;left:13px}
+#hfin{justify-content:flex-end;background:linear-gradient(rgba(28,26,36,0) 48%,rgba(28,26,36,.94) 76%)}#hfin h2{font-size:clamp(54px,17vw,88px);text-align:center;line-height:.8}#hfin h2 b{display:block;font-weight:400;color:var(--amb)}
+@media (orientation:landscape) and (max-height:560px){#glo{min-height:96px;padding:8px 14px 28px}#glo img{width:58px;height:58px}#hfin h2{font-size:48px}#hfin h2 b{display:inline}#esce{padding-bottom:calc(10px + var(--sb))}}
 #jajas{z-index:5;position:fixed;left:0;right:0;bottom:calc(16px + var(--sb));display:flex;gap:6px;justify-content:center;padding:0 8px}#jajas button{background:var(--pap);color:var(--ink);border:3px solid var(--ink);min-height:50px;padding:2px 9px 6px;font-size:23px;white-space:nowrap}#jajas button:active{background:var(--amb)}
 #vuelan{position:fixed;inset:0;pointer-events:none;overflow:hidden}.vu{position:absolute;bottom:34%;display:flex;align-items:center;gap:7px;background:var(--pap);color:var(--ink);border:3px solid var(--ink);padding:3px 11px 6px 4px;font-size:27px;line-height:1;animation:vu 2.3s ease-out forwards}.vu img{width:32px;height:32px;background:var(--c)}
 @keyframes vu{0%{transform:translateY(40px) scale(.4) rotate(-6deg);opacity:0}12%{transform:translateY(0) scale(1.12) rotate(3deg);opacity:1}75%{opacity:1}100%{transform:translateY(-210px) rotate(-3deg);opacity:0}}
@@ -74,12 +87,12 @@ input{width:100%;min-height:66px;background:var(--pap);color:var(--ink);border:3
  <button id="mudo">Sonido</button><button id="salir">Salir</button>
  <div id="jajas" hidden></div><div id="lista" hidden><h4><button data-d="-1" aria-label="Combo anterior">‹</button><b style="font-weight:400"></b><button data-d="1" aria-label="Combo siguiente">›</button></h4><div></div></div>
 </div>
-<section class="p" id="inicio" hidden><h1 class="lg"><img src="img/logo.webp?v=10" alt="Super Smash Riders"></h1><div class="g"></div>
+<section class="p" id="inicio" hidden><h1 class="lg"><img src="img/logo.webp?v=11" alt="Super Smash Riders"></h1><div class="g"></div>
  <h3 id="qt">¿Quién sos?</h3><div class="car" id="quien"></div>
  <button class="b a" id="crear">Crear sala</button>
- <div class="dos"><button class="b" id="codigo">Tengo código</button><button class="b" id="practica">Práctica</button></div>
- <div class="dos"><button class="b" id="tabla">Tabla</button><button class="b" id="ayuda">Cómo jugar</button></div>
- <div class="tres"><button class="sm" id="verintro" style="padding:6px 6px 9px">Ver la intro</button><button class="sm" id="msico" style="padding:6px 6px 9px"></button><button class="sm" id="comp" style="padding:6px 6px 9px"></button></div><p class="sm c" id="sinred" style="margin:0" hidden></p></section>
+ <div class="dos"><button class="b h" id="historia">Modo historia</button><button class="b" id="practica">Práctica</button></div>
+ <div class="dos"><button class="b" id="codigo">Tengo código</button><button class="b" id="tabla">Tabla</button></div>
+ <div class="tres"><button class="sm" id="ayuda">Cómo jugar</button><button class="sm" id="verintro">Ver la intro</button><button class="sm" id="msico"></button><button class="sm" id="comp"></button></div><p class="sm c" id="sinred" style="margin:0" hidden></p></section>
 <section class="p op" id="pcod" hidden><div class="vol"><h2>Entrar a una sala</h2><button data-v>Volver</button></div><p class="sm" style="margin:0">El código de cinco letras que te pasaron.</p><input id="icod" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de la sala"><button class="b a" id="entrar">Entrar</button></section>
 <section class="p op" id="sala" hidden>
  <div class="vol"><div class="cod"><b id="scod"></b></div><button id="sirse">Salir</button></div>
@@ -106,7 +119,17 @@ input{width:100%;min-height:66px;background:var(--pap);color:var(--ink);border:3
  <dl class="fic"><dt>En la isla</dt><dd>Sacalo del escenario. Cuanto más alto su porcentaje, más lejos vuela</dd><dt>En el plano</dt><dd>Nadie se cae. Dejalo sin vida; las paredes lo devuelven y podés seguir el combo</dd><dt>Caminar y correr</dt><dd>La palanca a medias camina; a fondo corre</dd><dt>Piña + dirección</dt><dd>Un golpe distinto para cada lado, en el piso y en el aire. Hacia arriba levanta</dd><dt>Remate</dt><dd>Para sacarlo. Si lo mantenés, carga</dd><dt>Poder + dirección</dt><dd>Cuatro poderes. Hacia arriba sirve para volver a la isla</dd><dt>Salto</dt><dd>Hay doble salto. Si acabás de pegar, te lleva hacia el rival para seguir el combo</dd><dt>Escudo</dt><dd>Con un costado rodás. En el aire esquiva. Del escudo deslizás a Piña y agarrás; después elegís para dónde tirarlo</dd><dt>La manija</dt><dd>La barra violeta. Se carga pegando y cobrando, y de golpe si rompés el orbe que flota. Llena, aparece el botón Súper</dd><dt>Volver a la isla</dt><dd>Segundo salto, y después Poder hacia arriba. Cerca del borde se agarra solo</dd><dt>Escudo justo</dt><dd>Si lo apretás apenas antes del golpe, no te hace nada y lo dejás regalado</dd><dt>Caer bien</dt><dd>Escudo justo antes de tocar el piso: te levantás enseguida</dd></dl>
  <h3>Poderes</h3><div class="car no" id="aluch"></div><dl class="fic" id="afic"></dl>
  <p class="sm" style="margin:0">En compu: flechas o WASD, J piña, K remate, L poder, espacio salto, I escudo, O súper.</p></section>
+<section class="p op" id="phis" hidden><div class="vol"><h2>Modo historia</h2><button data-v>Volver</button></div>
+ <p class="sm" style="margin:0">Hay seis pasajes a Brasil y nadie confirma. Elegí a uno, andá a buscar a los otros cinco y convencelos a las piñas.</p>
+ <div class="car no" id="hyo"></div>
+ <div class="seg" id="hniv"><button data-n="0">Tranqui</button><button data-n="1">Picante</button><button data-n="2">Leyenda</button></div>
+ <div class="quo"><h3 id="hqt"></h3><div id="hquo" aria-hidden="true"></div></div>
+ <ul class="gen ruta" id="hruta"></ul>
+ <button class="sm" id="hcero" style="min-height:44px">Empezar de cero</button><div class="g"></div>
+ <div class="pie"><button class="b a" id="hya"></button></div></section>
+<section class="p" id="hfin" hidden><h2>LLEGARON <b>LOS SEIS</b></h2><p class="c" id="hres" style="margin:0"></p><p class="sm c" id="hfal" style="margin:0"></p><button class="b a" id="hotro">Jugar otra historia</button><button class="b" id="hini">Volver al inicio</button></section>
+<section id="esce" hidden><button id="gx">Saltar</button><div id="glo"><img id="gc" alt=""><div><b id="gq"></b><p id="gt" class="oc" role="status"></p><p id="gs" aria-hidden="true"></p></div><span id="gm" aria-hidden="true">Tocá para seguir</span></div></section>
 <section class="p" id="fin" hidden><h2 id="ftit"></h2><p class="sm c" id="fsub" style="margin:0;font-size:22px"></p><button class="b a" id="fotra">Otra</button><button class="b" id="fvol">Volver</button></section>
 <div id="intro" role="button" aria-label="Empezar" hidden><span id="saltar" hidden>Tocá para saltar</span></div><div id="vuelan" aria-hidden="true"></div><div id="av" role="status" hidden></div><div id="carga">Cargando a los seis…</div>
-<script src="config.js?v=10"></script><script src="datos.js?v=10"></script><script src="golpes.js?v=10"></script><script src="motor.js?v=10"></script><script src="escena.js?v=10"></script><script src="dibujo.js?v=10"></script><script src="red.js?v=10"></script><script src="bd.js?v=10"></script><script src="juego.js?v=10"></script>
+<script src="config.js?v=11"></script><script src="datos.js?v=11"></script><script src="golpes.js?v=11"></script><script src="motor.js?v=11"></script><script src="escena.js?v=11"></script><script src="historia.js?v=11"></script><script src="dibujo.js?v=11"></script><script src="red.js?v=11"></script><script src="bd.js?v=11"></script><script src="juego.js?v=11"></script>
 </body></html>

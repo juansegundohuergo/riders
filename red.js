@@ -11,7 +11,7 @@ class Sesion{
   conf(i){return this.inp[i].length-1}
   minConf(){let m=1e9;for(let i=0;i<this.n;i++)m=Math.min(m,this.conf(i));return m}
   agrega(i,b){const f=this.inp[i].length;this.inp[i].push(b);if(f<this.cur){const u=this.usa.get(f);if(u&&u[i]!==b&&(this.desde<0||f<this.desde))this.desde=f}}
-  adivina(i){const a=this.inp[i];return(a.length?a[a.length-1]:0)&271}
+  adivina(i){const a=this.inp[i];return(a.length?a[a.length-1]:0)&2319}
   entrada(f){const I=new Array(this.n);for(let i=0;i<this.n;i++)I[i]=f<this.inp[i].length?this.inp[i][f]:this.adivina(i);return I}
   avanza(f,nuevo){this.snaps.set(f,M.copia(this.s));const I=this.entrada(f),ev=[];this.usa.set(f,I);M.paso(this.s,I,ev);this.cuenta(f,ev,nuevo)}
   cuenta(f,ev,nuevo){if(this.callado)return;const d=this.dicho.get(f)||[];for(const e of ev){const k=e[0]+e[1];let ya=false;if(!nuevo)for(let q=f-6;q<=f+6&&!ya;q++){const l=this.dicho.get(q);if(l&&l.includes(k))ya=true}if(!ya){d.push(k);this.o.al&&this.o.al(e,this.s)}}if(d.length)this.dicho.set(f,d)}
@@ -25,13 +25,13 @@ class Sesion{
     const mc=this.minConf();
     if(this.mira?this.cur>mc:this.cur-mc>TOPE){this.frenada++;return false}this.frenada=0;
     this.avanza(this.cur,true);this.cur++;this.limpia(mc);return true}
-  limpia(mc){const fc=Math.min(mc+1,this.cur);for(const f of this.snaps.keys())if(f<fc-1)this.snaps.delete(f);else break;for(const f of this.usa.keys())if(f<fc-1)this.usa.delete(f);else break;for(const f of this.dicho.keys())if(f<this.cur-90)this.dicho.delete(f);else break;
-    const c=this.snaps.get(fc)||(fc>=this.cur?this.s:null);if(c){if(c.fase==='fin'&&!this.fin)this.fin=c;if(c.f===fc&&fc%120===0&&!this.huellas.has(fc)){this.huellas.set(fc,M.huella(c));if(this.huellas.size>12)this.huellas.delete(this.huellas.keys().next().value)}}}
+  limpia(mc){const fc=Math.min(mc+1,this.cur);for(let f=Math.floor((this.vf||0)/120)*120+120;f<=fc;f+=120){const q=this.snaps.get(f)||(f>=this.cur?this.s:null);if(q&&q.f===f&&!this.huellas.has(f)){this.huellas.set(f,M.huella(q));if(this.huellas.size>12)this.huellas.delete(this.huellas.keys().next().value)}this.vf=f}for(const f of this.snaps.keys())if(f<fc-1)this.snaps.delete(f);else break;for(const f of this.usa.keys())if(f<fc-1)this.usa.delete(f);else break;for(const f of this.dicho.keys())if(f<this.cur-90)this.dicho.delete(f);else break;
+    const c=this.snaps.get(fc)||(fc>=this.cur?this.s:null);if(c&&c.fase==='fin'&&!this.fin)this.fin=c}
   toma(i){if(this.tomado[i]||!this.host)return;this.tomado[i]=1}
   /* — mensajes: todo números. repite lo que el otro todavía no confirmó, así que perder paquetes no importa — */
-  arma(e){const m=[1,this.arranco?this.cur:-1,Math.round(ahora())%60000,e.ts===undefined?-1:e.ts,e.ts===undefined?0:Math.min(5000,Math.round(ahora()-e.tr)),this.n];for(let i=0;i<this.n;i++)m.push(this.conf(i));let hh=-1,h=0;if(this.host)for(const[f,v]of this.huellas){hh=f;h=v}m.push(hh,h);
+  arma(e){const m=[2,this.arranco?this.cur:-1,Math.round(ahora())%60000,e.ts===undefined?-1:e.ts,e.ts===undefined?0:Math.min(5000,Math.round(ahora()-e.tr)),this.n];for(let i=0;i<this.n;i++)m.push(this.conf(i));let hh=-1,h=0;if(this.host)for(const[f,v]of this.huellas){hh=f;h=v}m.push(hh,h);
     for(let i=0;i<this.n;i++){if(this.host?e.i===i:i!==this.yo)continue;const a=this.inp[i],d=e.ack[i]+1,q=Math.min(a.length,d+1500);if(d>=q)continue;const seg=[];for(let f=d;f<q;){let r=1;while(f+r<q&&a[f+r]===a[f])r++;seg.push(a[f],r);f+=r}m.push(i,d,seg.length,...seg)}return m}
-  recibe(e,m){if(m[0]!==1||m[5]!==this.n)return;const t=ahora();e.ult=t;e.vino=true;if(m[3]>=0){let r=(Math.round(t)%60000)-m[3];if(r<0)r+=60000;r-=m[4];if(r>=0&&r<8000)e.rtt=e.rtt===undefined?r:e.rtt*.85+r*.15}e.ts=m[2];e.tr=t;
+  recibe(e,m){if(m[0]!==2||m[5]!==this.n)return;const t=ahora();e.ult=t;e.vino=true;if(m[3]>=0){let r=(Math.round(t)%60000)-m[3];if(r<0)r+=60000;r-=m[4];if(r>=0&&r<8000)e.rtt=e.rtt===undefined?r:e.rtt*.85+r*.15}e.ts=m[2];e.tr=t;
     if(m[1]>=0&&(e.rc===undefined||m[1]>=e.rc)){e.rc=m[1];e.rt=t}
     let k=6;for(let i=0;i<this.n;i++)e.ack[i]=Math.max(e.ack[i],m[k++]);const hf=m[k++],hv=m[k++];
     while(k<m.length){const i=m[k++],d=m[k++],l=m[k++];let f=d;const vale=i!==this.yo&&(this.host?(e.i===i&&!this.tomado[i]):true);for(let q=0;q<l;q+=2){const b=m[k++];let r=m[k++];while(r-->0){if(vale&&f===this.inp[i].length&&this.inp[i].length<60000)this.agrega(i,b);f++}}}

@@ -1,6 +1,6 @@
 /* RIDERS — motor de plataformas. Puro cálculo: mismo estado + mismos botones = mismo resultado en todos los teléfonos. */
 (function(R){'use strict';
-const L=1,D=2,U=4,B=8,P=16,K=32,S=64,J=128,E=256,Z=512,FUERA=1024,IDS=['agus','nacho','benja','alfre','mateo','juanse'];
+const L=1,D=2,U=4,B=8,P=16,K=32,S=64,J=128,E=256,Z=512,FUERA=1024,DES=2048,IDS=['agus','nacho','benja','alfre','mateo','juanse'];
 const GR=.44,CAE=6.3,RAP=10.5;
 /* golpes: d dura · a,z activos · x alcance (bx atrás) · lo,hi alturas · dm · kb base · kg crece con el % · an [x,y] dirección */
 const G={
@@ -58,7 +58,15 @@ const H={
   s4:{n:'¡FOTOGENIA!',d:42,a:15,z:18,x:116,lo:0,hi:110,dm:3,kb:.8,kg:0,an:[1,0],mar:58,po:['sel',[12,99]],s:'brillo'},
   U:{n:['ACELERAR','MESAS'],d:92,a:20,z:20,lluvia:'mesa',cant:4,cadaL:13,dm:10,kg:8,po:['sup',[12,99]]},
   ru:[['dua3','ASCENSO DIRECTO'],['jjJ2','MINUTA DE REUNIÓN'],['gbv','SE CAYÓ EL PROYECTO']]}};
-const M=(p,k)=>G[k]||H[p.id][k];
+/* los de Juanse: mismo peso que los comunes, con su estilo */
+H.juanse.nn={j1:o(G.j1,{x:50}),j2:o(G.j2,{x:52}),j3:o(G.j3,{d:26,a:7,z:11,x:60,hi:104,dm:4}),t:o(G.t,{d:26,z:11,x:68,lo:18,hi:94,dm:6.6}),u:o(G.u,{d:30,z:13,x:46,bx:26,hi:134}),d:o(G.d,{d:26,z:14,x:58,bx:44}),h:o(G.h,{d:34,a:5,z:20,hi:72,mv:5.2,an:[.45,.95]}),n:o(G.n,{x:50,bx:46}),f:o(G.f,{z:12,x:60}),b:o(G.b,{bx:62}),a:o(G.a,{d:30,a:5,z:12}),v:o(G.v,{hi:60})};
+H.agus.nn={j3:o(G.j3,{x:52,hi:100,dm:4.8,kg:3.5}),t:o(G.t,{x:63,dm:7.8,kg:4.6}),u:o(G.u,{hi:132}),d:o(G.d,{x:62}),h:o(G.h,{x:52,hi:72,mv:4.8}),n:o(G.n,{x:50,bx:50}),f:o(G.f,{x:58,z:12})};
+H.nacho.nn={j3:o(G.j3,{x:48,bx:0,dm:4.9}),t:o(G.t,{x:66,dm:7.8,a:7,z:11,d:26}),u:o(G.u,{hi:130,bx:26}),d:o(G.d,{x:62,d:25,z:11}),h:o(G.h,{x:56,hi:66}),f:o(G.f,{x:52,bx:14,z:13}),b:o(G.b,{bx:52}),v:o(G.v,{x:34,bx:26})};
+H.benja.nn={j1:o(G.j1,{x:56,dm:2.3}),j2:o(G.j2,{x:58,dm:2.3}),j3:o(G.j3,{x:64}),t:o(G.t,{x:72,dm:6.4}),u:o(G.u,{x:50,hi:134}),d:o(G.d,{x:68,dm:4.6}),h:o(G.h,{mv:4.8}),n:o(G.n,{x:52,bx:52,dm:5.6}),f:o(G.f,{x:60}),b:o(G.b,{bx:68,dm:8}),a:o(G.a,{hi:142})};
+H.alfre.nn={j3:o(G.j3,{x:46,dm:4}),t:o(G.t,{x:64}),u:o(G.u,{x:48,hi:134,dm:6.6}),d:o(G.d,{x:62}),h:o(G.h,{x:52,mv:4.2,dm:7.4}),f:o(G.f,{x:50,dm:7.4}),n:o(G.n,{x:46,bx:46})};
+H.mateo.nn={j1:o(G.j1,{x:66,dm:2.7}),j2:o(G.j2,{x:68,dm:2.7}),j3:o(G.j3,{x:66,dm:4.6,kg:3.6}),t:o(G.t,{x:82,dm:7.6,kg:4.6}),u:o(G.u,{hi:152,dm:6.4}),d:o(G.d,{x:78,dm:5.4}),h:o(G.h,{mv:5.2,x:42,hi:70,z:20}),n:o(G.n,{x:62,bx:62,dm:6.4}),a:o(G.a,{hi:152,dm:5.8}),v:o(G.v,{lo:-48}),b:o(G.b,{bx:50})};
+H.juanse.x=o(H.juanse.x,{x:72,dm:12});H.juanse.y=o(RY,{hi:158});H.juanse.z=o(RZ,{x:66,bx:66});
+const M=(p,k)=>{const n=H[p.id].nn;return n&&n[k]||G[k]||H[p.id][k]};
 const TIRO={vinilo:{vx:6,r:16,h:54,dm:6,kb:3,kg:2.4,an:[.8,.6],vida:80,s:'zas'},perro:{vx:6.6,r:20,h:16,dm:7,kb:4.8,kg:2,an:[.3,1],vida:90,cae:1,s:'mordida'},papel:{vx:5,r:11,h:58,dm:2.4,kb:1.6,kg:.8,an:[.9,.3],vida:60,s:'pina'},golf:{vx:8.4,r:10,h:16,vy:4,g:.2,dm:7,kb:3.8,kg:4,an:[.8,.6],vida:80,s:'zas'},audio:{vx:2.4,r:27,h:54,dm:1.3,kb:1.2,kg:.2,an:[.95,.3],vida:120,gp:6,cada:7,s:'pina'},dron:{h:120,vida:220,s:'zas'},huanaco:{vx:8.4,r:27,h:30,al:44,dm:6,kb:4.6,kg:5.4,an:[.66,.75],vida:170,pasa:1,sup:1,s:'zas'},auto:{vx:11,r:66,h:24,al:78,dm:26,kb:7,kg:7.4,an:[.72,.72],vida:170,pasa:1,sup:1,s:'zas'},cae:{}};
 /* escenario: isla con bordes; plataformas que se atraviesan */
 const MAPA={duelo:{m:205,pl:[{x:-112,w:92,y:84},{x:112,w:92,y:84}],fx:520,fy:470,fb:-330},todos:{m:285,pl:[{x:-170,w:104,y:84},{x:170,w:104,y:84},{x:0,w:112,y:164}],fx:620,fy:540,fb:-340}};
@@ -155,7 +163,7 @@ function decide(s,p,i){const h=H[p.id],w=hor(i);
   if(p.bu&&lanza(s,p))return;
   if(suelo(p)){if(i&E){est(p,'g');return}
     if(p.nw&B&&p.pl>0){cae(p);return}
-    if(w){if(p.d!==w){p.d=w;p.vx*=.4}const mx=h.vel*(p.rn?1.22:1)*(p.fu>0?1.1:1);p.vx+=w*.6;if(Math.abs(p.vx)>mx)p.vx=w*mx;if(p.e!=='c')est(p,'c')}else{p.eb=0;p.vx*=.72;if(p.e!=='q')est(p,'q')}}
+    if(w){if(p.d!==w){p.d=w;p.vx*=.5}const le=i&DES&&!p.rn,mx=h.vel*(p.rn?1.24:le?.38:1)*(p.fu>0?1.1:1),so=Math.abs(p.vx)-mx;if(so>0)p.vx-=Math.sign(p.vx)*Math.min(so,.35);else{p.vx+=w*(p.rn?.6:le?.13:.36);if(p.vx*w>mx)p.vx=w*mx}if(p.e!=='c')est(p,'c')}else{p.eb=0;p.vx*=.80;if(p.e!=='q')est(p,'q')}}
   else{if(p.pg>0){p.pg--;return}if(p.nw&E&&!p.av){p.av=1;est(p,'ed');p.vx=w*4.6;p.vy=i&U?4.6:i&B?-4:Math.max(p.vy,1);ev('aire',p);return}
     if(w){p.vx+=w*.36;const mx=h.vel*1.04;if(Math.abs(p.vx)>mx)p.vx=Math.abs(p.vx)>mx+.4?p.vx*.96:w*mx}else p.vx*=.965;if(p.nw&B&&p.vy<2)p.fx=1}}
 function cae(p){p.pl=-1;p.y-=4;p.vy=-1.4;p.cp=8;est(p,'s')}
@@ -242,6 +250,6 @@ function compu(s,i,nv,m){const p=s.P[i];if(nv<0||s.fase!=='pelea')return 0;const
   if(dy>50&&ad<90&&rnd<[.03,.07,.12][nv])return pon(J|h,3);
   if(ad>110&&rnd<[.004,.012,.02][nv])return pon(S,2);if(ad>80&&ad<220&&Math.abs(dy)<30&&rnd<[.003,.01,.018][nv]&&Math.abs(p.x+Math.sign(dx)*120)<mm.m)return pon(S|h,2);
   if(Math.abs(z.x)>mm.m&&Math.abs(p.x)>mm.m*.8)return pon(0,8);
-  if(rnd<.012)return pon(J|h,3);return rnd<[.5,.8,.95][nv]?pon(h,5):pon(0,[16,7,3][nv])}
-const X={L,D,U,B,P,K,S,J,E,Z,FUERA,IDS,H,G,M,TIRO,MAPA,LLANO,mp,LET,nuevo,paso,copia,huella,compu,vivo,suelo,sigueRuta};if(typeof module!=='undefined')module.exports=X;else R.Motor=X;
+  if(rnd<.012)return pon(J|h,3);const cam=nv<1||ad<125;return rnd<[.6,.85,.95][nv]?pon(h|(cam?DES:0),cam?14:20):pon(0,[24,14,9][nv])}
+const X={L,D,U,B,P,K,S,J,E,Z,FUERA,DES,IDS,H,G,M,TIRO,MAPA,LLANO,mp,LET,nuevo,paso,copia,huella,compu,vivo,suelo,sigueRuta};if(typeof module!=='undefined')module.exports=X;else R.Motor=X;
 })(typeof window!=='undefined'?window:globalThis);
